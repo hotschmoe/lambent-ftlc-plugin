@@ -1,0 +1,11 @@
+// Sample external .lmb compute module imported via `__import("math_kernels.lmb")`.
+
+fn horner_cubic(x: i64) -> i64 {
+    ((2 * x + 3) * x + 4) * x + 5
+}
+
+@precision(relaxed_f32)
+fn saxpy_bias(x: Tensor<f32, 4096>, y: Tensor<f32, 4096>, a: f32, b: f32) -> Tensor<f32, 4096> {
+    let i = gid();
+    a * x[i] + y[i] + b
+}

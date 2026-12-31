@@ -1,0 +1,5 @@
+// Deliberately malformed .lmb file for negative FTLC provider diagnostic test.
+fn broken_kernel(x: f32) -> f32 {
+    let y = x + ;
+    y
+}
